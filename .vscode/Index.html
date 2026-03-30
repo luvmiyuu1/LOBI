@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pups & Cups - A cozy pet café where pups and people enjoy treats together!" />
+  <title>Pups & Cups | Home</title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>" />
+</head>
+<body>
+ 
+  
+  <div class="floating-paws" aria-hidden="true"></div>
+ 
+  
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="navbar-brand" aria-label="Pups and Cups Home">
+      <span class="logo-icon" aria-hidden="true">🐶</span>
+      <span class="brand-name">Pups&Cups</span>
+    </a>
+    <ul class="nav-links" role="menubar">
+      <li role="none"><a href="index.html" class="active" role="menuitem">Home</a></li>
+      <li role="none"><a href="menu.html" role="menuitem">Menu</a></li>
+      <li role="none"><a href="about.html" role="menuitem">About</a></li>
+      <li role="none"><a href="reservation.html" role="menuitem">Reserve</a></li>
+      <li role="none"><a href="spin.html" role="menuitem">✨ Spin!</a></li>
+      <li role="none"><a href="checkout.html" role="menuitem">🛒 <span id="cartCount" class="cart-badge" aria-live="polite" style="display:none">0</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <span id="userDisplay" style="font-size:0.85rem;font-weight:700;color:var(--text-muted)"></span>
+      <a href="login.html" id="loginBtn" class="btn btn-secondary" style="font-size:0.82rem;padding:0.4rem 1rem">Login</a>
+      <button id="logoutBtn" class="btn btn-secondary" style="font-size:0.82rem;padding:0.4rem 1rem;display:none" onclick="logout()">Logout</button>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><div class="toggle-ball"></div></button>
+      <button id="hamburger" class="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+ 
+  
+  <div class="mobile-menu" id="mobileMenu" role="menu">
+    <a href="Index.html" role="menuitem">🏠 Home</a>
+    <a href="Menu.html" role="menuitem">🍽️ Menu</a>
+    <a href="About.html" role="menuitem">🐾 About</a>
+    <a href="Resrv.html" role="menuitem">📅 Reserve</a>
+    <a href="Spin.html" role="menuitem">🎡 Spin!</a>
+    <a href="Checkout.html" role="menuitem">🛒 Checkout</a>
+    <a href="Login.html" role="menuitem">👤 Login</a>
+  </div>
+ 
+  <main>
+    
+    <section class="hero" aria-label="Welcome hero">
+      <div class="hero-badge" role="note">🐾 Open Daily 8am–8pm</div>
+      <h1>Sip, Snuggle &amp;<br>Stay Awhile 🐶☕</h1>
+      <p>Welcome to Pups &amp; Cups — your cozy corner where every coffee comes with a side of puppy love. Come as you are, stay for the cuddles!</p>
+      <div class="hero-buttons">
+        <a href="Menu.html" class="btn btn-primary">🍽️ See Our Menu</a>
+        <a href="Resrv.html" class="btn btn-secondary">📅 Book a Table</a>
+        <a href="Spin.html" class="btn btn-accent">🎡 Spin the Wheel</a>
+      </div>
+    </section>
+ 
+    
+    <section class="section" aria-labelledby="featuresTitle">
+      <h2 class="section-title" id="featuresTitle">Why Pups &amp; Cups? 🐾</h2>
+      <p class="section-subtitle">Because every visit should feel like a warm hug</p>
+      <div class="grid-3">
+        <article class="card" tabindex="0" aria-label="Cozy Ambiance feature">
+          <span class="card-icon" aria-hidden="true">🏡</span>
+          <h3>Cozy Ambiance</h3>
+          <p>Soft lighting, comfy cushions, and the sound of happy pups — the perfect escape from the busy world.</p>
+        </article>
+        <article class="card" tabindex="0" aria-label="Pet Friendly feature">
+          <span class="card-icon" aria-hidden="true">🐕</span>
+          <h3>Pet Friendly</h3>
+          <p>Your furry best friends are always welcome! We have treats, water bowls, and play areas just for them.</p>
+        </article>
+        <article class="card" tabindex="0" aria-label="Artisan Drinks feature">
+          <span class="card-icon" aria-hidden="true">☕</span>
+          <h3>Artisan Drinks</h3>
+          <p>Hand-crafted lattes with adorable paw latte art, boba, frappes, and signature Pups &amp; Cups blends.</p>
+        </article>
+        <article class="card" tabindex="0" aria-label="Fresh Bakes feature">
+          <span class="card-icon" aria-hidden="true">🍞</span>
+          <h3>Fresh Bakes</h3>
+          <p>Homemade pastries baked fresh every morning — from bone-shaped brownies to paw-print pancakes.</p>
+        </article>
+        <article class="card" tabindex="0" aria-label="Events feature">
+          <span class="card-icon" aria-hidden="true">🎉</span>
+          <h3>Pawsome Events</h3>
+          <p>Monthly dog adoption drives, pup birthday parties, and barista workshops. Always something fun!</p>
+        </article>
+        <article class="card" tabindex="0" aria-label="Reservations feature">
+          <span class="card-icon" aria-hidden="true">📅</span>
+          <h3>Easy Reservations</h3>
+          <p>Book your perfect table online in seconds. We'll have your spot warm and ready for you and your pup.</p>
+        </article>
+      </div>
+    </section>
+ 
+    
+    <section class="section" style="background:var(--bg2)" aria-labelledby="popularTitle">
+      <h2 class="section-title" id="popularTitle">Popular Picks ✨</h2>
+      <p class="section-subtitle">Our customers can't stop ordering these!</p>
+      <div class="grid-3">
+        <article class="card" tabindex="0">
+          <span class="card-icon" aria-hidden="true">☕</span>
+          <h3>Puppy Latte</h3>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Espresso with steamed oat milk and a cute paw print on top. Our #1 bestseller!</p>
+          <br>
+          <span class="badge badge-primary">₱150</span>
+          <button class="btn btn-primary" style="margin-top:0.75rem;width:100%" onclick="addToCart('Puppy Latte', 150, '☕'); showToast('☕ Puppy Latte added!')">Add to Cart</button>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="card-icon" aria-hidden="true">🥞</span>
+          <h3>Paw Pancakes</h3>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Fluffy paw-shaped pancakes drizzled with maple syrup and whipped cream.</p>
+          <br>
+          <span class="badge badge-primary">₱185</span>
+          <button class="btn btn-primary" style="margin-top:0.75rem;width:100%" onclick="addToCart('Paw Pancakes', 185, '🥞'); showToast('🥞 Paw Pancakes added!')">Add to Cart</button>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="card-icon" aria-hidden="true">🧋</span>
+          <h3>Barker Brew</h3>
+          <div class="stars" aria-label="4 stars">★★★★☆</div>
+          <p>Brown sugar boba with taro milk tea and jelly paw toppings. Absolutely irresistible!</p>
+          <br>
+          <span class="badge badge-primary">₱165</span>
+          <button class="btn btn-primary" style="margin-top:0.75rem;width:100%" onclick="addToCart('Barker Brew', 165, '🧋'); showToast('🧋 Barker Brew added!')">Add to Cart</button>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:2rem">
+        <a href="menu.html" class="btn btn-secondary">View Full Menu →</a>
+      </div>
+    </section>
+ 
+    
+    <section class="section" aria-label="Call to action">
+      <div style="background:var(--primary);border-radius:28px;padding:3rem 2rem;text-align:center;color:#fff;max-width:700px;margin:0 auto">
+        <div style="font-size:3rem;margin-bottom:1rem">🐾☕🐾</div>
+        <h2 style="font-family:'Pacifico',cursive;font-size:2rem;margin-bottom:0.75rem">Can't Decide What to Order?</h2>
+        <p style="opacity:0.9;margin-bottom:1.5rem;font-size:1.05rem;font-weight:500">Let the Pups &amp; Cups Wheel of Wags pick something delicious for you!</p>
+        <a href="spin.html" class="btn btn-accent pulse">🎡 Spin the Wheel!</a>
+      </div>
+    </section>
+  </main>
+ 
+  
+  <footer role="contentinfo">
+    <div class="footer-brand">🐶 Pups&Cups</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="reservation.html">Reserve</a>
+      <a href="spin.html">Spin!</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+    <p>📍 123 Pawsome Street, Dasmarinas City &nbsp;|&nbsp; 📞 0969 490 3593</p>
+    <br>
+    <p>Designed by Banania, Lovee Riose A.– BSIT-12E1</p>
+    <p style="margin-top:0.5rem">© 2026 Pups & Cups Pet Café. Made with 🐾 & ☕</p>
+  </footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>

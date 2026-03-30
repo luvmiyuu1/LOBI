@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Oops! Page not found at Pups & Cups Pet Café" />
+  <title>Pups & Cups | Oops! 🐶</title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>" />
+</head>
+<body>
+ 
+  <div class="floating-paws" aria-hidden="true"></div>
+ 
+ 
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="Index.html" class="navbar-brand" aria-label="Pups and Cups Home">
+      <span class="logo-icon" aria-hidden="true">🐶</span>
+      <span class="brand-name">Pups&Cups</span>
+    </a>
+    <ul class="nav-links" role="menubar">
+      <li><a href="Index.html" role="menuitem">Home</a></li>
+      <li><a href="Menu.html" role="menuitem">Menu</a></li>
+      <li><a href=About.html" role="menuitem">About</a></li>
+      <li><a href="Resrv.html" role="menuitem">Reserve</a></li>
+      <li><a href="Spin.html" role="menuitem">✨ Spin!</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><div class="toggle-ball"></div></button>
+      <button id="hamburger" class="hamburger" aria-label="Open mobile menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" role="menu">
+    <a href="Index.html">🏠 Home</a>
+    <a href="Menu.html">🍽️ Menu</a>
+    <a href="About.html">🐾 About</a>
+    <a href="Resrv.html">📅 Reserve</a>
+    <a href="Spin.html">🎡 Spin!</a>
+    <a href="Checkout.html">🛒 Checkout</a>
+  </div>
+ 
+  <main role="main">
+    <div style="text-align:center;padding:5rem 2rem;max-width:600px;margin:0 auto">
+    
+      <div style="font-size:8rem;animation:wagTail 1.5s infinite ease-in-out;display:inline-block;margin-bottom:1rem" role="img" aria-label="Confused dog">🐶</div>
+ 
+      <h1 style="font-family:'Pacifico',cursive;font-size:3rem;color:var(--primary);margin-bottom:0.5rem">Woof! 404</h1>
+      <h2 style="font-size:1.5rem;margin-bottom:1rem;color:var(--text)">This page ran away!</h2>
+      <p style="color:var(--text-muted);font-size:1.05rem;line-height:1.8;margin-bottom:2.5rem;font-weight:500">
+        Looks like this page fetched a stick and never came back. Don't worry — there's plenty more to explore at Pups &amp; Cups!
+      </p>
+ 
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="Index.html" class="btn btn-primary">🏠 Go Home</a>
+        <a href="Menu.html" class="btn btn-secondary">🍽️ See Menu</a>
+        <a href="Spin.html" class="btn btn-accent">🎡 Spin the Wheel!</a>
+      </div>
+ 
+      <br><br>
+ 
+      
+      <div class="card" style="margin-top:1rem;padding:2rem">
+        <h3 style="margin-bottom:1rem;font-family:'Nunito',sans-serif;font-weight:800">🎮 While you're here...</h3>
+        <p style="color:var(--text-muted);margin-bottom:1.25rem;font-size:0.95rem">Click the pup before it runs away!</p>
+        <div id="pawGame" style="position:relative;height:150px;background:var(--bg2);border-radius:16px;overflow:hidden;cursor:pointer;border:2px solid var(--border)">
+          <span id="movingPup" style="position:absolute;font-size:2.5rem;transition:all 0.3s ease;top:50%;left:50%;transform:translate(-50%,-50%)" role="button" tabindex="0" aria-label="Click the dog!" onclick="catchPup()" onkeypress="if(event.key==='Enter')catchPup()">🐶</span>
+        </div>
+        <p id="gameScore" style="margin-top:0.75rem;font-weight:700;color:var(--primary)" aria-live="polite">Score: 0</p>
+      </div>
+    </div>
+  </main>
+ 
+  <footer role="contentinfo">
+    <div class="footer-brand">🐶 Pups&Cups</div>
+    <p>Designed by Banania, Lovee Riose A.– BSIT-12E1</p>
+    <p>© 2026 Pups & Cups Pet Café. Made with 🐾 & ☕</p>
+  </footer>
+ 
+  <script src="script.js"></script>
+  <script>
+    
+    let score = 0;
+    const pup = document.getElementById('movingPup');
+    const scoreEl = document.getElementById('gameScore');
+    const game = document.getElementById('pawGame');
+ 
+    function movePup() {
+      if (!game || !pup) return;
+      const maxX = game.offsetWidth - 50;
+      const maxY = game.offsetHeight - 50;
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+      pup.style.left = x + 'px';
+      pup.style.top = y + 'px';
+      pup.style.transform = 'none';
+    }
+ 
+    function catchPup() {
+      score++;
+      scoreEl.textContent = `Score: ${score} 🐾`;
+      pup.textContent = '😄';
+      setTimeout(() => { pup.textContent = '🐶'; movePup(); }, 300);
+      if (score % 5 === 0) {
+        alert(`🎉 Amazing! You caught ${score} pups!\n\nYou deserve a free Puppy Latte! (Just kidding... or are we? 👀☕)`);
+      }
+    }
+ 
+    
+    movePup();
+    setInterval(movePup, 2000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Checkout your order at Pups & Cups Pet Café" />
+  <title>Pups & Cups | Checkout</title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>" />
+</head>
+<body>
+ 
+  <div class="floating-paws" aria-hidden="true"></div>
+ 
+  
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="Index.html" class="navbar-brand" aria-label="Pups and Cups Home">
+      <span class="logo-icon" aria-hidden="true">🐶</span>
+      <span class="brand-name">Pups&Cups</span>
+    </a>
+    <ul class="nav-links" role="menubar">
+      <li><a href="Index.html" role="menuitem">Home</a></li>
+      <li><a href="Menu.html" role="menuitem">Menu</a></li>
+      <li><a href="About.html" role="menuitem">About</a></li>
+      <li><a href="Resrv.html" role="menuitem">Reserve</a></li>
+      <li><a href="Spin.html" role="menuitem">✨ Spin!</a></li>
+      <li><a href="Checkout.html" class="active" role="menuitem">🛒 <span id="cartCount" class="cart-badge" style="display:none">0</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <span id="userDisplay" style="font-size:0.85rem;font-weight:700;color:var(--text-muted)"></span>
+      <a href="Login.html" id="loginBtn" class="btn btn-secondary" style="font-size:0.82rem;padding:0.4rem 1rem">Login</a>
+      <button id="logoutBtn" class="btn btn-secondary" style="font-size:0.82rem;display:none" onclick="logout()">Logout</button>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><div class="toggle-ball"></div></button>
+      <button id="hamburger" class="hamburger" aria-label="Open mobile menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" role="menu">
+    <a href="Index.html">🏠 Home</a>
+    <a href="Menu.html">🍽️ Menu</a>
+    <a href="About.html">🐾 About</a>
+    <a href="Resrv.html">📅 Reserve</a>
+    <a href="Spin.html">🎡 Spin!</a>
+    <a href="Checkout.html">🛒 Checkout</a>
+    <a href="Login.html">👤 Login</a>
+  </div>
+ 
+  <main role="main">
+    <header class="page-header">
+      <h1>Checkout 🛒</h1>
+      <p>Almost there! Review your order and complete your purchase.</p>
+    </header>
+ 
+    <section class="section">
+      <div class="checkout-grid">
+ 
+        
+        <div>
+          
+          <div class="form-card" style="margin-bottom:1.5rem">
+            <h2 style="font-family:'Nunito',sans-serif;font-weight:800;margin-bottom:1rem">🛍️ Your Order</h2>
+ 
+          
+            <div id="cartEmpty" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">🛒</div>
+              <h3>Your cart is empty!</h3>
+              <p>Add some delicious items from our menu first.</p>
+              <br>
+              <a href="Menu.html" class="btn btn-primary">🍽️ Browse Menu</a>
+            </div>
+ 
+            
+            <div id="cartItems" role="list" aria-label="Cart items"></div>
+ 
+            
+            <div class="order-total">
+              <div class="row">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">₱0.00</span>
+              </div>
+              <div class="row">
+                <span>Delivery Fee</span>
+                <span>₱50.00</span>
+              </div>
+              <div class="row grand">
+                <span>Total</span>
+                <span id="cartTotal">₱0.00</span>
+              </div>
+            </div>
+          </div>
+ 
+          
+          <div class="form-card">
+            <h2 style="font-family:'Nunito',sans-serif;font-weight:800;margin-bottom:1rem">📋 Your Details</h2>
+ 
+            <div id="checkoutAlert" class="alert" style="display:none" role="alert" aria-live="polite"></div>
+ 
+            <form id="checkoutForm" novalidate>
+              <div class="form-group">
+                <label for="custName">Full Name <span style="color:var(--primary)" aria-hidden="true">*</span></label>
+                <input type="text" id="custName" name="name" placeholder="Your full name"
+                  autocomplete="name" required aria-required="true" />
+              </div>
+              <div class="form-group">
+                <label for="custEmail">Email Address</label>
+                <input type="email" id="custEmail" name="email" placeholder="you@email.com"
+                  autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="custPhone">Phone Number</label>
+                <input type="tel" id="custPhone" name="phone" placeholder="0912-345-6789"
+                  autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="custAddress">Delivery Address</label>
+                <textarea id="custAddress" name="address" rows="2"
+                  placeholder="House/Unit, Street, Barangay, City"
+                  autocomplete="street-address" style="resize:vertical"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="payMethod">Payment Method</label>
+                <select id="payMethod" name="payment">
+                  <option value="cash">💵 Cash on Delivery</option>
+                  <option value="gcash">📱 GCash</option>
+                  <option value="card">💳 Credit / Debit Card</option>
+                  <option value="maya">🐾 Maya</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="custNotes">Order Notes (optional)</label>
+                <input type="text" id="custNotes" name="notes" placeholder="e.g. No ice, extra syrup, etc." />
+              </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:0.85rem" href="Purchased.html">
+                🐾 Place Order
+                </button>              
+            </form>
+          </div>
+        </div>
+ 
+        
+        <aside aria-label="Order summary">
+          <div class="form-card" style="position:sticky;top:90px">
+            <h2 style="font-family:'Nunito',sans-serif;font-weight:800;margin-bottom:1.25rem">📦 Summary</h2>
+ 
+            <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.5rem">
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem">
+                <span style="color:var(--text-muted)">Subtotal</span>
+                <span id="sideSubtotal">₱0.00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem">
+                <span style="color:var(--text-muted)">Delivery</span>
+                <span>₱50.00</span>
+              </div>
+              <hr style="border:none;border-top:1px dashed var(--border)" />
+              <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:800;color:var(--primary)">
+                <span>Total</span>
+                <span id="sideTotal">₱0.00</span>
+              </div>
+            </div>
+ 
+            <div class="alert alert-info" style="font-size:0.85rem">
+              ☕ Estimated preparation: 15–25 mins
+            </div>
+ 
+            <div style="margin-top:1rem;text-align:center">
+              <a href="Menu.html" class="btn btn-secondary" style="width:100%;justify-content:center">
+                ➕ Add More Items
+              </a>
+            </div>
+          </div>
+        </aside>
+ 
+      </div>
+    </section>
+  </main>
+ 
+  <footer role="contentinfo">
+    <div class="footer-brand">🐶 Pups&Cups</div>
+    <p>Designed by Banania, Lovee Riose A.– BSIT-12E1</p>
+    <p>© 2026 Pups & Cups Pet Café. Made with 🐾 & ☕</p>
+  </footer>
+ 
+  <script src="script.js"></script>
+  <script>
+    
+  document.addEventListener('DOMContentLoaded', () => {
+  function updateSummary() {
+    const sub = document.getElementById('cartSubtotal');
+    const tot = document.getElementById('cartTotal');
+    const sideSub = document.getElementById('sideSubtotal');
+    const sideTot = document.getElementById('sideTotal');
+
+    if (sub && sideSub) sideSub.textContent = sub.textContent;
+    if (tot && sideTot) sideTot.textContent = tot.textContent;
+  }
+
+  setTimeout(updateSummary, 100);
+});
+  </script>
+</body>
+</html>

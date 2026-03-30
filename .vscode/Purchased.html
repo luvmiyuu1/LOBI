@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Order confirmed at Pups & Cups Pet Café!" />
+  <title>Pups & Cups | Order Confirmed! 🎉</title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>" />
+</head>
+<body>
+ 
+  <div class="floating-paws" aria-hidden="true"></div>
+ 
+  
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="Index.html" class="navbar-brand" aria-label="Pups and Cups Home">
+      <span class="logo-icon" aria-hidden="true">🐶</span>
+      <span class="brand-name">Pups&Cups</span>
+    </a>
+    <ul class="nav-links" role="menubar">
+      <li><a href="Index.html" role="menuitem">Home</a></li>
+      <li><a href="Menu.html" role="menuitem">Menu</a></li>
+      <li><a href="About.html" role="menuitem">About</a></li>
+      <li><a href="resrv.html" role="menuitem">Reserve</a></li>
+      <li><a href="Spin.html" role="menuitem">✨ Spin!</a></li>
+      <li><a href="Checkout.html" role="menuitem">🛒 <span id="cartCount" class="cart-badge" style="display:none">0</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><div class="toggle-ball"></div></button>
+      <button id="hamburger" class="hamburger" aria-label="Open mobile menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" role="menu">
+    <a href="Index.html">🏠 Home</a>
+    <a href="Menu.html">🍽️ Menu</a>
+    <a href="About.html">🐾 About</a>
+    <a href="Resrv.html">📅 Reserve</a>
+    <a href="Spin.html">🎡 Spin!</a>
+    <a href="Checkout.html">🛒 Checkout</a>
+  </div>
+ 
+  <main role="main">
+    <div class="success-container page-fade" aria-live="polite">
+      <div class="success-icon" role="img" aria-label="Celebration">🎉</div>
+      <h1>Order Confirmed!</h1>
+      <p>
+        Woohoo, <strong id="customerName">friend</strong>! 🐶 Your order is being prepared with love.
+        Sit back, relax, and maybe give a pup a little scratch while you wait!
+      </p>
+ 
+      
+      <div class="order-summary-box" id="orderDetails" aria-label="Order details">
+        <div class="spinner"></div>
+      </div>
+ 
+      
+      <div class="alert alert-success" style="justify-content:center;text-align:center;margin-bottom:2rem">
+        ⏱️ Estimated time: <strong>15–25 minutes</strong>
+      </div>
+ 
+     
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <a href="Index.html" class="btn btn-primary">🏠 Back to Home</a>
+        <a href="Menu.html" class="btn btn-secondary">🍽️ Order More</a>
+        <a href="Resrv.html" class="btn btn-accent">📅 Make a Reservation</a>
+      </div>
+ 
+      <br><br>
+ 
+      
+      <div class="card" style="text-align:center;padding:2rem">
+        <span style="font-size:2.5rem" aria-hidden="true">⭐</span>
+        <h3 style="margin-top:0.75rem">How was your experience?</h3>
+        <p style="color:var(--text-muted);margin:0.5rem 0 1rem">We'd love to know what you think!</p>
+        <div style="display:flex;gap:0.5rem;justify-content:center;font-size:2rem;cursor:pointer" role="group" aria-label="Star rating">
+          <span onclick="rateStar(1)" title="1 star" tabindex="0" role="button" aria-label="Rate 1 star">⭐</span>
+          <span onclick="rateStar(2)" title="2 stars" tabindex="0" role="button" aria-label="Rate 2 stars">⭐</span>
+          <span onclick="rateStar(3)" title="3 stars" tabindex="0" role="button" aria-label="Rate 3 stars">⭐</span>
+          <span onclick="rateStar(4)" title="4 stars" tabindex="0" role="button" aria-label="Rate 4 stars">⭐</span>
+          <span onclick="rateStar(5)" title="5 stars" tabindex="0" role="button" aria-label="Rate 5 stars">⭐</span>
+        </div>
+        <div id="ratingMsg" style="margin-top:0.75rem;font-weight:700;color:var(--primary);display:none" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+ 
+  <footer role="contentinfo">
+    <div class="footer-brand">🐶 Pups&Cups</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="Index.html">Home</a>
+      <a href="Menu.html">Menu</a>
+      <a href="About.html">About</a>
+    </nav>
+    <p>Designed by Banania, Lovee Riose A.– BSIT-12E1</p>
+    <p>© 2026 Pups & Cups Pet Café. Made with 🐾 & ☕</p>
+  </footer>
+ 
+  <script src="script.js"></script>
+  <script>
+    function rateStar(n) {
+      const messages = [
+        "We're sorry to hear that 😢 We'll do better!",
+        "Thanks for the feedback! 🙏",
+        "Glad you enjoyed it! 🐾",
+        "Awesome! We loved having you! 🐶",
+        "You made our day! We'll have treats ready next time! 🎉☕"
+      ];
+      const el = document.getElementById('ratingMsg');
+      el.textContent = messages[n - 1];
+      el.style.display = 'block';
+      alert(`Thank you for rating us ${n} star${n > 1 ? 's' : ''}! 🌟\n\n${messages[n - 1]}`);
+    }
+    
+    document.addEventListener('DOMContentLoaded', function () {
+  const data = localStorage.getItem('lastOrder');
+
+  if (!data) {
+    document.getElementById('orderDetails').innerHTML =
+      "<p>No order found.</p>";
+    return;
+  }
+
+  const order = JSON.parse(data);
+
+  const nameEl = document.getElementById('customerName');
+  if (nameEl) nameEl.textContent = order.name;
+
+  let itemsHTML = order.items.map(item => {
+    return `
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span>${item.name} x${item.qty}</span>
+        <span>₱${(item.price * item.qty).toFixed(2)}</span>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById('orderDetails').innerHTML = `
+    <h3>Order #${order.id}</h3>
+    <p><strong>Date:</strong> ${order.date}</p>
+    <hr>
+    ${itemsHTML}
+    <hr>
+    <div style="display:flex;justify-content:space-between">
+      <span>Subtotal</span>
+      <span>₱${order.subtotal.toFixed(2)}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between">
+      <span>Delivery</span>
+      <span>₱${order.delivery.toFixed(2)}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--primary)">
+      <span>Total</span>
+      <span>₱${order.total.toFixed(2)}</span>
+    </div>
+  `;
+});
+  </script>
+</body>
+</html>
+ 

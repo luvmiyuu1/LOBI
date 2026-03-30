@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reserve a table at Pups & Cups Pet Café" />
+  <title>Pups & Cups | Reservation</title>
+  <link rel="stylesheet" href="Style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>" />
+</head>
+<body>
+ 
+  <div class="floating-paws" aria-hidden="true"></div>
+ 
+  
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="Index.html" class="navbar-brand" aria-label="Pups and Cups Home">
+      <span class="logo-icon" aria-hidden="true">🐶</span>
+      <span class="brand-name">Pups&Cups</span>
+    </a>
+    <ul class="nav-links" role="menubar">
+      <li><a href="Index.html" role="menuitem">Home</a></li>
+      <li><a href="Menu.html" role="menuitem">Menu</a></li>
+      <li><a href="About.html" role="menuitem">About</a></li>
+      <li><a href="Resrv.html" class="active" role="menuitem">Reserve</a></li>
+      <li><a href="Spin.html" role="menuitem">✨ Spin!</a></li>
+      <li><a href="Checkout.html" role="menuitem">🛒 <span id="cartCount" class="cart-badge" style="display:none">0</span></a></li>
+    </ul>
+    <div class="nav-actions">
+      <span id="userDisplay" style="font-size:0.85rem;font-weight:700;color:var(--text-muted)"></span>
+      <a href="Login.html" id="loginBtn" class="btn btn-secondary" style="font-size:0.82rem;padding:0.4rem 1rem">Login</a>
+      <button id="logoutBtn" class="btn btn-secondary" style="font-size:0.82rem;display:none" onclick="logout()">Logout</button>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><div class="toggle-ball"></div></button>
+      <button id="hamburger" class="hamburger" aria-label="Open mobile menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" role="menu">
+    <a href="Index.html">🏠 Home</a>
+    <a href="Menu.html">🍽️ Menu</a>
+    <a href="About.html">🐾 About</a>
+    <a href="Resrv.html">📅 Reserve</a>
+    <a href="Spin.html">🎡 Spin!</a>
+    <a href="Checkout.html">🛒 Checkout</a>
+    <a href="Login.html">👤 Login</a>
+  </div>
+ 
+  <main role="main">
+    <header class="page-header">
+      <h1>Make a Reservation 📅</h1>
+      <p>Book your cozy spot at Pups &amp; Cups — your pup is welcome too!</p>
+    </header>
+ 
+    <section class="section" aria-label="Reservation section">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:1000px;margin:0 auto;align-items:start" class="res-grid">
+ 
+    
+        <div id="resFormSection">
+          <div class="form-card page-fade">
+            <h2 style="font-family:'Pacifico',cursive;color:var(--primary);font-size:1.5rem;margin-bottom:1.5rem">📋 Your Details</h2>
+ 
+            <div id="resAlert" class="alert" style="display:none" role="alert" aria-live="polite"></div>
+ 
+            <form id="reservationForm" novalidate>
+              <div class="form-group">
+                <label for="resName">Full Name <span aria-hidden="true" style="color:var(--primary)">*</span></label>
+                <input type="text" id="resName" name="name" placeholder="Your full name"
+                  autocomplete="name" required aria-required="true" />
+              </div>
+              <div class="form-group">
+                <label for="resEmail">Email Address</label>
+                <input type="email" id="resEmail" name="email" placeholder="you@email.com"
+                  autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="resPhone">Phone Number</label>
+                <input type="tel" id="resPhone" name="phone" placeholder="0912-345-6789"
+                  autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="resDate">Date <span aria-hidden="true" style="color:var(--primary)">*</span></label>
+                <input type="date" id="resDate" name="date" required aria-required="true" />
+              </div>
+              <div class="form-group">
+                <label for="resTime">Time <span aria-hidden="true" style="color:var(--primary)">*</span></label>
+                <select id="resTime" name="time" required aria-required="true">
+                  <option value="">Select a time</option>
+                  <option value="8:00 AM">8:00 AM</option>
+                  <option value="9:00 AM">9:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="1:00 PM">1:00 PM</option>
+                  <option value="2:00 PM">2:00 PM</option>
+                  <option value="3:00 PM">3:00 PM</option>
+                  <option value="4:00 PM">4:00 PM</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                  <option value="6:00 PM">6:00 PM</option>
+                  <option value="7:00 PM">7:00 PM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resGuests">Number of Guests <span aria-hidden="true" style="color:var(--primary)">*</span></label>
+                <select id="resGuests" name="guests" required aria-required="true">
+                  <option value="">Select guests</option>
+                  <option value="1">1 person</option>
+                  <option value="2">2 people</option>
+                  <option value="3">3 people</option>
+                  <option value="4">4 people</option>
+                  <option value="5">5 people</option>
+                  <option value="6+">6+ people</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resPet">Your Pet (optional)</label>
+                <input type="text" id="resPet" name="pet" placeholder="e.g. Golden Retriever, Shiba Inu..." />
+              </div>
+              <div class="form-group">
+                <label for="resNotes">Special Requests</label>
+                <textarea id="resNotes" name="notes" rows="3" placeholder="Allergies, special occasions, etc." style="resize:vertical"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:0.75rem">
+                🐾 Confirm Reservation
+              </button>
+            </form>
+          </div>
+        </div>
+ 
+        
+        <div id="resConfirm" style="display:none" aria-live="polite">
+          <div class="form-card" style="text-align:center;border-color:var(--secondary)">
+            <div style="font-size:4rem;margin-bottom:1rem" aria-hidden="true">🎉</div>
+            <h2 style="font-family:'Pacifico',cursive;color:var(--secondary);font-size:1.75rem;margin-bottom:0.5rem">You're All Set!</h2>
+            <p style="color:var(--text-muted);margin-bottom:1.5rem">We can't wait to see you and your pup!</p>
+ 
+            <div class="order-summary-box" style="text-align:left">
+              <h3>Reservation Details</h3>
+              <p style="margin-bottom:0.4rem"><strong>🆔 ID:</strong> <span id="confirmId">—</span></p>
+              <p style="margin-bottom:0.4rem"><strong>👤 Name:</strong> <span id="confirmName">—</span></p>
+              <p style="margin-bottom:0.4rem"><strong>📅 Date:</strong> <span id="confirmDate">—</span></p>
+              <p style="margin-bottom:0.4rem"><strong>🕐 Time:</strong> <span id="confirmTime">—</span></p>
+              <p><strong>👥 Guests:</strong> <span id="confirmGuests">—</span></p>
+            </div>
+ 
+            <a href="Index.html" class="btn btn-primary" style="margin-right:0.5rem">🏠 Go Home</a>
+            <button class="btn btn-secondary" onclick="document.getElementById('resConfirm').style.display='none';document.getElementById('resFormSection').style.display='block'">
+              ➕ New Reservation
+            </button>
+          </div>
+        </div>
+ 
+        
+        <div>
+          <div class="card" style="margin-bottom:1.5rem">
+            <span class="card-icon" aria-hidden="true">🕐</span>
+            <h3>Opening Hours</h3>
+            <p><strong>Monday – Friday:</strong> 8:00 AM – 8:00 PM</p>
+            <p><strong>Saturday – Sunday:</strong> 7:00 AM – 9:00 PM</p>
+          </div>
+          <div class="card" style="margin-bottom:1.5rem">
+            <span class="card-icon" aria-hidden="true">📍</span>
+            <h3>Location</h3>
+            <p>123 Pawsome Street, Dasmarinas City, Cavite</p>
+            <br>
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size:0.85rem">📍 Get Directions</a>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true">📞</span>
+            <h3>Contact Us</h3>
+            <p>📞 0912-345-6789</p>
+            <p>📧 hello@pupsandcups.ph</p>
+            <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--text-muted)">We'll send a confirmation to your email!</p>
+          </div>
+        </div>
+ 
+      </div>
+    </section>
+  </main>
+ 
+  <footer role="contentinfo">
+    <div class="footer-brand">🐶 Pups&Cups</div>
+    <p>Designed by Banania, Lovee Riose A.– BSIT-12E1</p>
+    <p>© 2026 Pups & Cups Pet Café. Made with 🐾 & ☕</p>
+  </footer>
+ 
+  <style>
+    @media (max-width: 768px) {
+      .res-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
